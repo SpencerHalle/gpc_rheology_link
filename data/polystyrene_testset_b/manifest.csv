@@ -1,0 +1,28 @@
+# Test set B (Edgan's 2026-10-13 email, "Test set B.zip"). A separate analysis
+# from the amplitude-sweep (LVE) data in ../polystyrene/: different pucks, so the
+# B runs are never mixed with the LVE runs. 2 runs per lot, operator MA,
+# pucks by Malik + Tyler, 2026-09-24 .. 2026-10-06. Exported in MPa.
+# Each file: time sweep 10 rad/s 200 C | amp sweep 5 rad/s 200 C |
+#            freq sweep 200 C 300->0.1 rad/s | freq sweep 165 C 600->5 rad/s
+# Blend fractions copied from ../polystyrene/manifest.csv.
+sample_id,role,batch,raw_file,Polymer1,Polymer2
+PS01_B_LVE1,candidate,PS01,raw/ps01_b_lve1.xls,1,0
+PS01_B_LVE2,candidate,PS01,raw/ps01_b_lve2.xls,1,0
+PS02_B_LVE1,candidate,PS02,raw/ps02_b_lve1.xls,0,1
+PS02_B_LVE2,candidate,PS02,raw/ps02_b_lve2.xls,0,1
+PS03_B_LVE1,candidate,PS03,raw/ps03-b-lve1.xls,0,0
+PS03_B_LVE2,candidate,PS03,raw/ps03-b-lve2.xls,0,0
+PS04_B_LVE1,candidate,PS04,raw/ps04_b_lve1.xls,0.4999,0.5001
+PS04_B_LVE2,candidate,PS04,raw/ps04_b_lve2.xls,0.4999,0.5001
+PS05_B_LVE1,candidate,PS05,raw/ps05_b_lve1.xls,0,0.4999
+PS05_B_LVE2,candidate,PS05,raw/ps05_b_lve2.xls,0,0.4999
+PS06_B_LVE1,candidate,PS06,raw/ps06_b_lve1.xls,0.5,0
+PS06_B_LVE2,candidate,PS06,raw/ps06_b_lve2.xls,0.5,0
+PS07_B_LVE1,candidate,PS07,raw/ps07_b_lve1.xls,0.3333,0.3333
+PS07_B_LVE2,candidate,PS07,raw/ps07_b_lve2.xls,0.3333,0.3333
+PSTB_B_LVE1,target,PSTB,raw/pstb_b_lve1.xls,,
+PSTB_B_LVE2,target,PSTB,raw/pstb_b_lve2.xls,,
+# PSTB_LVE6 (TC, 2026-10-15): arrived with the campaign 2 LVE repeats
+# (Edgan, 2026-10-22) but was run on the Test set B procedure, so it is a
+# third Test set B target run.
+PSTB_LVE6,target,PSTB,raw/pstb_lve6_200.xls,,

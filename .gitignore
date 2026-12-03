@@ -1,0 +1,7 @@
+# Run outputs: every run makes a new folder; share the ones you want to keep by hand.
+runs/
+__pycache__/
+*.pyc
+.DS_Store
+# Excel lock files (~$name.xlsx) left while a file is open
+~$*

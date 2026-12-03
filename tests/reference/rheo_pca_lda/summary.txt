@@ -1,0 +1,127 @@
+Mode: views (amplitude, frequency)
+Features: tan_delta, complex_modulus, complex_viscosity, storage_loss
+Rheology axes in the regression: 1, 2
+Reduction: rheology PCA_LDA, GPC PCA (pca_lda: 5 PCs -> LDA, no shrinkage)
+Headline metric: r2_cv (cross-validated R^2)
+
+GPC <- rheology linear link (y = GPC PC1 of the lot, x = rheology PC1 [+ PC2 when n_pcs = 2] of the run)
+
+GPC PC1 explained variance (21 aliquots): 95.9%
+SD of the 7 lot-mean GPC PC1 values (ddof=1): 7.469
+GPC noise: pooled within-lot SD of aliquot PC1: 0.470 (0.06 x lot SD; the floor for rel_rmse)
+
+Lot means:
+ lot  gpc_pc1_mean  gpc_pc1_sd  n_aliquots
+PS01         9.796       0.310           3
+PS02         4.371       0.063           3
+PS03       -11.010       0.139           3
+PS04         6.568       1.032           3
+PS05        -7.019       0.279           3
+PS06        -2.446       0.292           3
+PS07        -0.259       0.450           3
+
+=== lolo: leave one LOT out - the honest test of predicting a new lot (sorted by r2_cv) ===
+     view           feature  n_pcs  weighted  r2_cv  rmse  rel_rmse  r2_full  slope  slope2  pstb_pred  n_runs
+frequency         tan_delta      2     False  0.939 1.702     0.228    0.981 -0.701  -0.190      4.107      14
+frequency         tan_delta      2      True  0.939 1.702     0.228    0.981 -0.701  -0.190      4.107      14
+frequency         tan_delta      1     False  0.932 1.808     0.242    0.969 -0.701     NaN      3.601      14
+frequency         tan_delta      1      True  0.932 1.808     0.242    0.969 -0.701     NaN      3.601      14
+amplitude         tan_delta      2     False  0.813 3.023     0.405    0.919 -0.847  -0.788      0.485      45
+frequency complex_viscosity      2     False  0.748 3.472     0.465    0.951  0.577  -0.838      2.401      14
+frequency complex_viscosity      2      True  0.748 3.472     0.465    0.951  0.577  -0.838      2.401      14
+frequency   complex_modulus      2     False  0.748 3.472     0.465    0.951  0.577  -0.838      2.401      14
+frequency   complex_modulus      2      True  0.748 3.472     0.465    0.951  0.577  -0.838      2.401      14
+amplitude         tan_delta      2      True  0.736 3.553     0.476    0.895 -0.861  -0.788      0.218      45
+amplitude   complex_modulus      1     False  0.731 3.619     0.485    0.823 -1.099     NaN      1.500      45
+amplitude complex_viscosity      1     False  0.731 3.619     0.485    0.823 -1.099     NaN      1.500      45
+amplitude   complex_modulus      2     False  0.724 3.670     0.491    0.825 -1.099  -0.193      1.374      45
+amplitude complex_viscosity      2     False  0.724 3.670     0.491    0.825 -1.099  -0.193      1.374      45
+amplitude         tan_delta      1     False  0.721 3.687     0.494    0.875 -0.847     NaN      1.661      45
+amplitude      storage_loss      2     False  0.712 3.749     0.502    0.853 -0.909  -0.436      1.521      45
+amplitude      storage_loss      1     False  0.707 3.778     0.506    0.841 -0.909     NaN      1.896      45
+frequency      storage_loss      2      True  0.697 3.809     0.510    0.963 -0.266   0.706      2.523      14
+frequency      storage_loss      2     False  0.697 3.809     0.510    0.963 -0.266   0.706      2.523      14
+amplitude   complex_modulus      2      True  0.690 3.849     0.515    0.804 -1.105  -0.326      0.826      45
+amplitude complex_viscosity      2      True  0.690 3.849     0.515    0.804 -1.105  -0.326      0.826      45
+amplitude   complex_modulus      1      True  0.681 3.908     0.523    0.798 -1.110     NaN      1.028      45
+amplitude complex_viscosity      1      True  0.681 3.908     0.523    0.798 -1.110     NaN      1.028      45
+amplitude      storage_loss      2      True  0.673 3.955     0.530    0.835 -0.916  -0.572      0.979      45
+frequency complex_viscosity      1     False  0.646 4.112     0.551    0.698  0.577     NaN     -0.031      14
+frequency complex_viscosity      1      True  0.646 4.112     0.551    0.698  0.577     NaN     -0.031      14
+frequency   complex_modulus      1     False  0.646 4.112     0.551    0.698  0.577     NaN     -0.031      14
+frequency   complex_modulus      1      True  0.646 4.112     0.551    0.698  0.577     NaN     -0.031      14
+amplitude      storage_loss      1      True  0.646 4.113     0.551    0.815 -0.922     NaN      1.451      45
+amplitude         tan_delta      1      True  0.626 4.227     0.566    0.848 -0.865     NaN      1.292      45
+frequency      storage_loss      1     False -0.075 7.168     0.960    0.589 -0.266     NaN      3.841      14
+frequency      storage_loss      1      True -0.075 7.168     0.960    0.589 -0.266     NaN      3.841      14
+
+=== loo: leave one RUN out - optimistic: the lot's other runs stay in training (sorted by r2_cv) ===
+     view           feature  n_pcs  weighted  r2_cv  rmse  rel_rmse  r2_full  slope  slope2  pstb_pred  n_runs
+frequency         tan_delta      2     False  0.914 2.022     0.271    0.981 -0.701  -0.190      4.107      14
+frequency         tan_delta      2      True  0.908 2.093     0.280    0.981 -0.701  -0.190      4.107      14
+amplitude         tan_delta      2     False  0.905 2.157     0.289    0.919 -0.847  -0.788      0.485      45
+frequency         tan_delta      1     False  0.896 2.225     0.298    0.969 -0.701     NaN      3.601      14
+frequency         tan_delta      1      True  0.891 2.284     0.306    0.969 -0.701     NaN      3.601      14
+amplitude         tan_delta      2      True  0.885 2.345     0.314    0.895 -0.861  -0.788      0.218      45
+amplitude         tan_delta      1     False  0.861 2.601     0.348    0.875 -0.847     NaN      1.661      45
+frequency   complex_modulus      2      True  0.852 2.656     0.356    0.951  0.577  -0.838      2.401      14
+frequency complex_viscosity      2      True  0.852 2.656     0.356    0.951  0.577  -0.838      2.401      14
+amplitude      storage_loss      2     False  0.844 2.757     0.369    0.853 -0.909  -0.436      1.521      45
+amplitude         tan_delta      1      True  0.842 2.745     0.367    0.848 -0.865     NaN      1.292      45
+amplitude      storage_loss      1     False  0.834 2.847     0.381    0.841 -0.909     NaN      1.896      45
+amplitude      storage_loss      2      True  0.832 2.833     0.379    0.835 -0.916  -0.572      0.979      45
+frequency   complex_modulus      2     False  0.828 2.869     0.384    0.951  0.577  -0.838      2.401      14
+frequency complex_viscosity      2     False  0.828 2.869     0.384    0.951  0.577  -0.838      2.401      14
+amplitude      storage_loss      1      True  0.814 2.980     0.399    0.815 -0.922     NaN      1.451      45
+amplitude   complex_modulus      2     False  0.808 3.056     0.409    0.825 -1.099  -0.193      1.374      45
+amplitude complex_viscosity      2     False  0.808 3.056     0.409    0.825 -1.099  -0.193      1.374      45
+amplitude   complex_modulus      1     False  0.808 3.058     0.409    0.823 -1.099     NaN      1.500      45
+amplitude complex_viscosity      1     False  0.808 3.058     0.409    0.823 -1.099     NaN      1.500      45
+amplitude   complex_modulus      2      True  0.797 3.119     0.418    0.804 -1.105  -0.326      0.826      45
+amplitude complex_viscosity      2      True  0.797 3.119     0.418    0.804 -1.105  -0.326      0.826      45
+amplitude   complex_modulus      1      True  0.792 3.152     0.422    0.798 -1.110     NaN      1.028      45
+amplitude complex_viscosity      1      True  0.792 3.152     0.422    0.798 -1.110     NaN      1.028      45
+frequency   complex_modulus      1      True  0.763 3.366     0.451    0.698  0.577     NaN     -0.031      14
+frequency complex_viscosity      1      True  0.763 3.366     0.451    0.698  0.577     NaN     -0.031      14
+frequency   complex_modulus      1     False  0.755 3.426     0.459    0.698  0.577     NaN     -0.031      14
+frequency complex_viscosity      1     False  0.755 3.426     0.459    0.698  0.577     NaN     -0.031      14
+frequency      storage_loss      2      True  0.652 4.078     0.546    0.963 -0.266   0.706      2.523      14
+frequency      storage_loss      2     False  0.456 5.103     0.683    0.963 -0.266   0.706      2.523      14
+frequency      storage_loss      1      True  0.271 5.906     0.791    0.589 -0.266     NaN      3.841      14
+frequency      storage_loss      1     False  0.063 6.695     0.896    0.589 -0.266     NaN      3.841      14
+
+=== full: in-sample fit (no hold-out) (sorted by r2_cv) ===
+     view           feature  n_pcs  weighted  r2_cv  rmse  rel_rmse  r2_full  slope  slope2  pstb_pred  n_runs
+frequency         tan_delta      2      True  0.981 0.960     0.129    0.981 -0.701  -0.190      4.107      14
+frequency         tan_delta      2     False  0.981 0.960     0.129    0.981 -0.701  -0.190      4.107      14
+frequency         tan_delta      1     False  0.969 1.220     0.163    0.969 -0.701     NaN      3.601      14
+frequency         tan_delta      1      True  0.969 1.220     0.163    0.969 -0.701     NaN      3.601      14
+frequency      storage_loss      2     False  0.963 1.331     0.178    0.963 -0.266   0.706      2.523      14
+frequency      storage_loss      2      True  0.963 1.331     0.178    0.963 -0.266   0.706      2.523      14
+frequency complex_viscosity      2      True  0.951 1.524     0.204    0.951  0.577  -0.838      2.401      14
+frequency complex_viscosity      2     False  0.951 1.524     0.204    0.951  0.577  -0.838      2.401      14
+frequency   complex_modulus      2     False  0.951 1.524     0.204    0.951  0.577  -0.838      2.401      14
+frequency   complex_modulus      2      True  0.951 1.524     0.204    0.951  0.577  -0.838      2.401      14
+amplitude         tan_delta      2     False  0.919 1.981     0.265    0.919 -0.847  -0.788      0.485      45
+amplitude         tan_delta      2      True  0.895 2.241     0.300    0.895 -0.861  -0.788      0.218      45
+amplitude         tan_delta      1     False  0.875 2.469     0.331    0.875 -0.847     NaN      1.661      45
+amplitude      storage_loss      2     False  0.853 2.676     0.358    0.853 -0.909  -0.436      1.521      45
+amplitude         tan_delta      1      True  0.848 2.695     0.361    0.848 -0.865     NaN      1.292      45
+amplitude      storage_loss      1     False  0.841 2.783     0.373    0.841 -0.909     NaN      1.896      45
+amplitude      storage_loss      2      True  0.835 2.809     0.376    0.835 -0.916  -0.572      0.979      45
+amplitude   complex_modulus      2     False  0.825 2.918     0.391    0.825 -1.099  -0.193      1.374      45
+amplitude complex_viscosity      2     False  0.825 2.918     0.391    0.825 -1.099  -0.193      1.374      45
+amplitude   complex_modulus      1     False  0.823 2.936     0.393    0.823 -1.099     NaN      1.500      45
+amplitude complex_viscosity      1     False  0.823 2.936     0.393    0.823 -1.099     NaN      1.500      45
+amplitude      storage_loss      1      True  0.815 2.971     0.398    0.815 -0.922     NaN      1.451      45
+amplitude   complex_modulus      2      True  0.804 3.059     0.409    0.804 -1.105  -0.326      0.826      45
+amplitude complex_viscosity      2      True  0.804 3.059     0.409    0.804 -1.105  -0.326      0.826      45
+amplitude   complex_modulus      1      True  0.798 3.105     0.416    0.798 -1.110     NaN      1.028      45
+amplitude complex_viscosity      1      True  0.798 3.105     0.416    0.798 -1.110     NaN      1.028      45
+frequency complex_viscosity      1     False  0.698 3.802     0.509    0.698  0.577     NaN     -0.031      14
+frequency complex_viscosity      1      True  0.698 3.802     0.509    0.698  0.577     NaN     -0.031      14
+frequency   complex_modulus      1     False  0.698 3.802     0.509    0.698  0.577     NaN     -0.031      14
+frequency   complex_modulus      1      True  0.698 3.802     0.509    0.698  0.577     NaN     -0.031      14
+frequency      storage_loss      1     False  0.589 4.436     0.594    0.589 -0.266     NaN      3.841      14
+frequency      storage_loss      1      True  0.589 4.436     0.594    0.589 -0.266     NaN      3.841      14
+

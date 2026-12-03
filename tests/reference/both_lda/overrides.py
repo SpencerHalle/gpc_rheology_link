@@ -1,0 +1,3 @@
+RHEO_REDUCTION = "lda"
+GPC_REDUCTION = "lda"
+MAKE_PLOTS = False

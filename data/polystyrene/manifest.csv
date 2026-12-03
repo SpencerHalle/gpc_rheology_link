@@ -1,0 +1,78 @@
+# round: 1 = original hand-off + campaign 1 (Sept 2026, incl. PS07_LVE4);
+#        2 = Edgan's campaign 2 repeats (Oct 2026). Only used by the
+#        --raw-data-plots round-comparison figure.
+sample_id,role,batch,raw_file,Polymer1,Polymer2,round
+PS01_LVE1,candidate,PS01,raw/PS01/PS01_LVE1_200.xlsx,1,0,1
+PS01_LVE2,candidate,PS01,raw/PS01/PS01_LVE2_200.xlsx,1,0,1
+PS01_LVE3,candidate,PS01,raw/PS01/PS01_LVE3_200.xlsx,1,0,1
+PS01_LVE4,candidate,PS01,raw/PS01/PS01_LVE4_200.xlsx,1,0,1
+PS01_LVE5,candidate,PS01,raw/PS01/PS01_LVE5_200.xlsx,1,0,1
+PS01_LVE6,candidate,PS01,raw/PS01/PS01_LVE6_200.xlsx,1,0,1
+PS01_LVE7,candidate,PS01,raw/PS01/PS01_LVE7_200.xlsx,1,0,1
+PS02_LVE1,candidate,PS02,raw/PS02/PS02_LVE1_200.xlsx,0,1,1
+PS02_LVE2,candidate,PS02,raw/PS02/PS02_LVE2_200.xlsx,0,1,1
+PS02_LVE3,candidate,PS02,raw/PS02/PS02_LVE3_200.xlsx,0,1,1
+PS02_LVE4,candidate,PS02,raw/PS02/PS02_LVE4_200.xlsx,0,1,1
+PS02_LVE5,candidate,PS02,raw/PS02/PS02_LVE5_200.xlsx,0,1,1
+PS02_LVE6,candidate,PS02,raw/PS02/PS02_LVE6_200.xlsx,0,1,1
+PS02_LVE7,candidate,PS02,raw/PS02/PS02_LVE7_200.xlsx,0,1,1
+PS03_LVE1,candidate,PS03,raw/PS03/PS03_LVE1_200.xlsx,0,0,1
+PS03_LVE2,candidate,PS03,raw/PS03/PS03_LVE2_200.xlsx,0,0,1
+PS03_LVE3,candidate,PS03,raw/PS03/PS03_LVE3_200.xlsx,0,0,1
+PS03_LVE4,candidate,PS03,raw/PS03/PS03_LVE4_200.xlsx,0,0,1
+PS03_LVE5,candidate,PS03,raw/PS03/PS03_LVE5_200.xlsx,0,0,1
+PS03_LVE6,candidate,PS03,raw/PS03/PS03_LVE6_200.xlsx,0,0,1
+PS03_LVE7,candidate,PS03,raw/PS03/PS03_LVE7_200.xlsx,0,0,1
+# PS04-PS07: blends, from synth_params.xlsx (Spencer, 2026-09-21).
+# PS04-06 fractions are given as e.g. 0.4999/0.5001 rather than clean 0.5/0.5;
+# kept as provided rather than rounded.
+PS04_LVE1,candidate,PS04,raw/PS04/PS04_LVE1_200-2.xls,0.4999,0.5001,1
+PS04_LVE2,candidate,PS04,raw/PS04/PS04_LVE2_200-2.xls,0.4999,0.5001,1
+PS04_LVE3,candidate,PS04,raw/PS04/PS04_LVE3_200.xls,0.4999,0.5001,1
+PS04_LVE4,candidate,PS04,raw/PS04/PS04_LVE4_200.xls,0.4999,0.5001,1
+PS05_LVE1,candidate,PS05,raw/PS05/PS05_LVE1_200.xls,0,0.4999,1
+PS05_LVE2,candidate,PS05,raw/PS05/PS05_LVE2_200.xls,0,0.4999,1
+PS05_LVE3,candidate,PS05,raw/PS05/PS05_LVE3_200.xls,0,0.4999,1
+PS05_LVE4,candidate,PS05,raw/PS05/PS05_LVE4_200.xls,0,0.4999,1
+PS06_LVE1,candidate,PS06,raw/PS06/PS06_LVE1_200.xls,0.5,0,1
+PS06_LVE2,candidate,PS06,raw/PS06/PS06_LVE2_200.xls,0.5,0,1
+PS06_LVE3,candidate,PS06,raw/PS06/PS06_LVE3_200.xls,0.5,0,1
+PS06_LVE4,candidate,PS06,raw/PS06/PS06_LVE4_200.xls,0.5,0,1
+PS07_LVE1,candidate,PS07,raw/PS07/PS07_LVE1_200.xls,0.3333,0.3333,1
+PS07_LVE2,candidate,PS07,raw/PS07/PS07_LVE2_200.xls,0.3333,0.3333,1
+PS07_LVE3,candidate,PS07,raw/PS07/PS07_LVE3_200.xls,0.3333,0.3333,1
+# Added from Edgan's 2026-10-13 email. Kept below the original 36 candidates so
+# the parity test (which compares the first 36 to the old bo/ CSVs) still lines up.
+# PS07_LVE4: campaign 1 run (ejm, 2026-09-22) not in the earlier hand-off.
+PS07_LVE4,candidate,PS07,raw/PS07/PS07_LVE4_200.xls,0.3333,0.3333,1
+# Campaign 2 repeats: same amp sweeps (200 C, 50/5/0.5 rad/s), new operators
+# (TC/MA/ejm, 2026-10-06/08); pucks by Malik + Tyler. Exported in MPa, not Pa
+# (handled by the loader). PS07_LVE7 arrived later (Edgan, 2026-10-22).
+PS04_LVE5,candidate,PS04,raw/PS04/ps04_lve5_200.xls,0.4999,0.5001,2
+PS04_LVE6,candidate,PS04,raw/PS04/ps04_lve6_200.xls,0.4999,0.5001,2
+PS04_LVE7,candidate,PS04,raw/PS04/ps04_lve7_200.xls,0.4999,0.5001,2
+PS04_LVE8,candidate,PS04,raw/PS04/ps04_lve8_200.xls,0.4999,0.5001,2
+PS07_LVE5,candidate,PS07,raw/PS07/ps07-lve5-200.xls,0.3333,0.3333,2
+PS07_LVE6,candidate,PS07,raw/PS07/ps07-lve6-200.xls,0.3333,0.3333,2
+PS07_LVE8,candidate,PS07,raw/PS07/ps07-lve8-200.xls,0.3333,0.3333,2
+# PS07_LVE7 (TC, 2026-10-13). The file's internal sample name reads
+# "PS07_LVE9_200"; the filename and Edgan's email say LVE7. Not yet confirmed.
+PS07_LVE7,candidate,PS07,raw/PS07/ps07-lve7_200.xls,0.3333,0.3333,2
+# PSTB: the real target batch, 5 trials (the corrected LVE2 export is used;
+# the earlier incomplete LVE2 export is not). Supersedes the rhe_0.csv
+# placeholder (archived at bo/ps_input_data/target/_archive/).
+PSTB_LVE1,target,PSTB,raw/PSTB/PSTB_LVE1_200.xls,,,1
+PSTB_LVE2,target,PSTB,raw/PSTB/PSTB_LVE2_200.xls,,,1
+PSTB_LVE3,target,PSTB,raw/PSTB/PSTB_LVE3_200.xls,,,1
+PSTB_LVE4,target,PSTB,raw/PSTB/PSTB_LVE4_200.xls,,,1
+PSTB_LVE5,target,PSTB,raw/PSTB/PSTB_LVE5_200.xls,,,1
+# Campaign 2 PSTB repeats (Edgan, 2026-10-22; TC = LVE7, MA = LVE8-10; all
+# 2026-10-15). Kept in the target alongside LVE1-5 for now; their tan delta
+# plateau sits ~3% above LVE1-5 (G'/G'' within range), effect to be reviewed.
+# LVE9/10 have a few edge-strain blips at 50 rad/s that Edgan flagged.
+# PSTB_LVE6 was run on the Test set B procedure, so it is in
+# ../polystyrene_testset_b/ instead.
+PSTB_LVE7,target,PSTB,raw/PSTB/pstb_lve7_200.xls,,,2
+PSTB_LVE8,target,PSTB,raw/PSTB/pstb_lve8_200.xls,,,2
+PSTB_LVE9,target,PSTB,raw/PSTB/pstb_lve9_200.xls,,,2
+PSTB_LVE10,target,PSTB,raw/PSTB/pstb_lve10_200.xls,,,2

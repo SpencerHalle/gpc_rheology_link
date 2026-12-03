@@ -1,0 +1,2 @@
+SWEEP_SUBSETS = True
+SIMPLIFY = True
