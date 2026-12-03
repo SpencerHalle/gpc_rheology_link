@@ -5,3 +5,5 @@ __pycache__/
 .DS_Store
 # Excel lock files (~$name.xlsx) left while a file is open
 ~$*
+# Vim swap files
+*.swp
