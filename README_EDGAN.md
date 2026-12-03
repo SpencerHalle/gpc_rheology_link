@@ -1,10 +1,42 @@
 # Getting started (Windows, new to Python)
 
-<!-- SPENCER: a few sentences in your own voice go here (dictate and I'll
-     drop them in): who you are to Edgan, what this is for, what you'd like
-     him to try or look at, and how to reach you with questions. -->
+## A note from Spencer
 
-> **A note from Spencer:** *(to be written)*
+Yo again, this is Spencer. Sorry, I split this repo out of my main repo
+because the main one is kind of cluttered. It still has all the stuff from
+Tay's thesis and my original handwritten code. I then went back through,
+cleaned my code up, and formalized it more using object-oriented
+programming (with help from some AI), because I really like the
+organization of it. This repo is just for you: it cuts everything down to
+just the analysis portion you asked for.
+
+Sorry to use AI this much, but Sydney just gave birth and my hands are kind
+of messed up right now, so dictation is the best way for me to get this
+done.
+
+I know you have more experience with MATLAB than Python, so the goal was
+for this to be easy to install, look at, see how it was done, and then rip
+off for your own analysis. Sorry if any of the steps below are dumb. I
+figured that if you're starting from never having used Python, this could
+help. I don't think you're dumb; I just had Claude write the steps out, so
+sorry if it comes across as demeaning. Skip to whatever you need.
+
+**What to expect:** you modify a config file (`config.py`) and run one
+script. It saves the output of the analysis you asked for in a new folder
+named with the date and time. I'll keep running things in my main repo too,
+and you can look at that, but it's not too crazy to use once you get used
+to the workflow. It is a workflow, though, so it's something to learn.
+
+If you do want to install it, the whole install is one command (Part 2
+below explains where to type it):
+
+```
+py -m pip install -r requirements.txt
+```
+
+I think that's everything, but I could be wrong. Just message me.
+
+---
 
 This guide takes you from nothing installed to looking at the results. You
 only do Parts 1 and 2 once. After that, running it again is Part 3, one
