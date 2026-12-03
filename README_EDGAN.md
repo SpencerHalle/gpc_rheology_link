@@ -23,8 +23,7 @@ sorry if it comes across as demeaning. Skip to whatever you need.
 
 **What to expect:** you modify a config file (`config.py`) and run one
 script. It saves the output of the analysis you asked for in a new folder
-named with the date and time. I'll keep running things in my main repo too,
-and you can look at that, but it's not too crazy to use once you get used
+named with the date and time. It's not too crazy to use once you get used
 to the workflow. It is a workflow, though, so it's something to learn.
 
 If you do want to install it, the whole install is one command (Part 2
@@ -34,7 +33,9 @@ below explains where to type it):
 py -m pip install -r requirements.txt
 ```
 
-I think that's everything, but I could be wrong. Just message me.
+I think that's everything, but I could be wrong. Just message me, though
+I'll probably be slow to respond for a while between the baby, Sydney, and
+my hands.
 
 ---
 
