@@ -93,10 +93,10 @@ Open `config.py`. Every setting is explained there; the main ones:
 | `FEATURES` | which rheology quantities to try: `tan_delta`, `complex_modulus` (\|G*\|), `complex_viscosity` (\|η*\|), `storage_loss` (G′ and G″) |
 | `VIEWS` | which sweeps make up each rheology view (put a `#` in front of a view to skip it) |
 | `RHEO_PCS` | `[1]`, `[2]` or `[1, 2]`: one rheology score in the fit, two, or both side by side |
-| `RHEO_REDUCTION`, `GPC_REDUCTION` | `"pca"`, `"lda"` or `"pca_lda"` (Tay's PCA → LDA) |
+| `RHEO_REDUCTION`, `GPC_REDUCTION` | `"pca"`, `"lda"` or `"pca_lda"` (Tay's PCA → LDA). Defaults: `pca_lda` for rheology (works best; plain `lda` needs shrinkage because each run has more feature values than there are runs), `pca` for GPC |
 | `SWEEP_SUBSETS` | `True` = try every combination of sweeps instead of `VIEWS` |
 | `HEADLINE_METRIC` | sort by `"r2_cv"` or `"rmse"` |
-| `MAKE_PLOTS`, `SIMPLIFY` | plots on/off; extra introductory plots |
+| `MAKE_PLOTS`, `SIMPLIFY` | plots on/off; extra introductory plots (both on by default, so every figure is made) |
 | `DATASETS`, `GPC` | where the files are and how each sweep / GPC trace is read |
 
 To keep the default settings untouched, copy `config.py` (e.g. to
@@ -188,24 +188,32 @@ are refit in every fold on that fold's training lots only. Plot labels say
 
 ## Results so far (Dec 2026, leave one lot out, cross-validated R², unweighted)
 
-Default settings (PCA on both sides):
+Default settings (rheology PCA → LDA, GPC PCA):
 
 | View | tan δ | \|G*\| / \|η*\| | G′ and G″ |
 |---|---|---|---|
-| frequency (Test set B), 1 PC | 0.76 | 0.57 | 0.46 |
+| frequency (Test set B), 1 LD | **0.93** | 0.65 | −0.07 |
+| frequency, 2 LDs | **0.94** | 0.75 | 0.70 |
+| amplitude (LVE), 1 LD | 0.72 | 0.73 | 0.71 |
+| amplitude, 2 LDs | 0.81 | 0.72 | 0.71 |
+
+For comparison, plain PCA on the rheology side (`RHEO_REDUCTION = "pca"`):
+
+| View | tan δ | \|G*\| / \|η*\| | G′ and G″ |
+|---|---|---|---|
+| frequency, 1 PC | 0.76 | 0.57 | 0.46 |
 | frequency, 2 PCs | 0.69 | 0.70 | 0.70 |
-| amplitude (LVE), 1 PC | 0.74 | 0.49 | 0.46 |
+| amplitude, 1 PC | 0.74 | 0.49 | 0.46 |
 | amplitude, 2 PCs | 0.71 | 0.67 | 0.74 |
 
-**tan δ:** PC1 already carries the GPC information.
+**PCA → LDA:** it beats plain PCA almost everywhere. tan δ from the Test set
+B frequency sweeps is the best rheology predictor of GPC so far.
 
-**The moduli:** they need PC2. In the moduli, PC1 is mostly overall
-stiffness level.
+**With plain PCA:**
+- tan δ's PC1 already carries the GPC information.
+- The moduli need PC2: in the moduli, PC1 is mostly overall stiffness level.
 
-**Tay's PCA → LDA:** with `RHEO_REDUCTION = "pca_lda"`, tan δ from the
-frequency sweeps reaches 0.93 (1 LD) and 0.94 (2 LDs).
-
-**Sweep subsets:**
+**Sweep subsets** (plain PCA, Nov 2026):
 - tan δ is robust with any sweep. The best single sweep is the 165 °C
   frequency sweep.
 - The moduli need 200 °C.

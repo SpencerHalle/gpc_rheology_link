@@ -25,24 +25,34 @@ DATA = Path("data")
 # ---------------------------------------------------------------------------
 
 MAKE_PLOTS = True       # False = CSV tables and summary.txt only (faster)
-SIMPLIFY = False        # True = also write the introductory figures (simple_*.png)
+SIMPLIFY = True         # True = also write the introductory figures (simple_*.png),
+                        # so every plot gets made.  False = only the full figures.
 SWEEP_SUBSETS = False   # True = run every sweep combination of SWEEP_SETS instead of VIEWS
 
 # ---------------------------------------------------------------------------
 # Dimension reduction: how a whole curve is squashed to one or two numbers
 # ---------------------------------------------------------------------------
 
+# In practice: we basically always use "pca_lda" on the rheology side,
+# because it tends to work best.  We probably won't use plain "lda": a run
+# has more feature values (60-90 points of curve) than we have runs (14-45),
+# so LDA can't estimate the within-lot spread without a shrinkage fudge,
+# which is cringe.  Doing PCA first cuts each run down to 5 numbers, and then
+# LDA has plenty of data.  The GPC side stays on "pca": its PC1 already
+# explains ~96% of the GPC variation.
+#
 # "pca" | "lda" | "pca_lda" on each side.
 #   pca     - principal components: the directions of most variation.  Does
-#             not know which lot a run came from.  The default.
+#             not know which lot a run came from.
 #   lda     - linear discriminant analysis: the directions that best separate
 #             the lots (lots = classes).  On the rheology side it is refit in
 #             every cross-validation fold on that fold's training lots only,
 #             so in leave-one-lot-out the held-out lot is one LDA never saw.
-#   pca_lda - PCA to PCA_LDA_COMPONENTS scores, then plain LDA (Tay's method).
+#   pca_lda - PCA to PCA_LDA_COMPONENTS scores, then plain LDA (Tay's
+#             method).  The default for rheology.
 # Output columns are called rheo_pc1 / gpc_pc1 either way; summary.txt and
 # the plot labels say which method made them ("PC" for PCA, "LD" for LDA).
-RHEO_REDUCTION = "pca"
+RHEO_REDUCTION = "pca_lda"
 GPC_REDUCTION = "pca"
 LDA_SHRINKAGE = "auto"     # "lda" only: "auto" (Ledoit-Wolf) | a number 0-1 | None
 PCA_LDA_COMPONENTS = 5     # "pca_lda" only: PC scores handed to LDA (Tay used 5)
@@ -148,10 +158,17 @@ SWEEP_SETS = {
 
 GPC = dict(
     data_dir=DATA / "polystyrene_gpc",
-    # Shared molar-mass window in g/mol.  Every Nov 2026 trace covers
-    # 7.4k-1.67M, so 10k-1.5M is inside all of them.
-    window_min=1.0e4,
-    window_max=1.5e6,
+    # window_min / window_max: the range of molar mass, in g/mol, that is
+    # used from every GPC trace.  Only the part of each trace between these
+    # two masses is kept (here 10,000 to 1,500,000 g/mol); everything outside
+    # is thrown away, and what's left is rescaled to add up to 1.  Using the
+    # same range for every trace matters: each trace's own end points depend
+    # on where the instrument software stopped integrating, and that alone
+    # moved Mn by ~10%.  Every trace must cover the whole window (the script
+    # stops with an error otherwise).  Every Nov 2026 trace covers
+    # 7,400-1,670,000 g/mol, so 10k-1.5M fits inside all of them.
+    window_min=1.0e4,   # lowest molar mass used, g/mol (1.0e4 = 10,000)
+    window_max=1.5e6,   # highest molar mass used, g/mol (1.5e6 = 1,500,000)
     feature="curve",   # "curve" (weight fraction per decade of M) | "moments" (Mn, Mw, Mz, D)
     resolution=50,     # points on the log10(M) grid, "curve" only
 )
